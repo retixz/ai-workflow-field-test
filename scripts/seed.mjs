@@ -92,7 +92,6 @@ for (const id of couriers) {
 }
 
 console.log(`seeded ${restaurants.length} restaurants, ${customers.length} customers, ${couriers.length} couriers, 300 orders`);
-console.log("sample customer:", (await db.query("SELECT * FROM customers LIMIT 1")).rows[0]);
 await db.end();
 
 // the running worker keeps courier state in its Durable Object; tell it to start over
