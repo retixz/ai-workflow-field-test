@@ -4,3 +4,8 @@ node_modules/
 .env
 .dev.vars
 *.log
+.env.*
+!.env.example
+.dev.vars.*
+!.dev.vars.example
+.claude/settings.local.json
