@@ -52,7 +52,7 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
         "INSERT INTO orders (customer_id, restaurant_id, items, total_cents, notes) VALUES ($1, $2, $3, $4, $5) RETURNING *",
         [customer.id, restaurant.id, JSON.stringify(body.items), body.total_cents, body.notes ?? null],
       );
-      console.log(`[orders] new order #${rows[0].id} from ${restaurant.name} for ${customer.name}, ${customer.address} (notes: ${body.notes ?? "-"})`);
+      console.log(`[orders] new order #${rows[0].id} restaurant=${restaurant.id} customer=${customer.id}`);
       await env.ORDER_EVENTS.send({ type: "order.placed", orderId: rows[0].id, at: new Date().toISOString() });
       return json(rows[0], 201);
     });
@@ -97,8 +97,7 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    const body = req.method === "POST" ? await req.clone().text() : "";
-    console.log(`${req.method} ${url.pathname}${url.search} ${body}`);
+    console.log(`${req.method} ${url.pathname}${url.search}`);
     // public demo: per-IP limits so one visitor can't burn the free-tier request budget
     const limiter = req.method === "GET" ? env.READ_LIMIT : env.WRITE_LIMIT;
     if (!(await limiter.limit({ key: req.headers.get("cf-connecting-ip") ?? "unknown" })).success)
@@ -109,7 +108,7 @@ export default {
     try {
       return await handle(req, env, url);
     } catch (err: any) {
-      console.log("request failed", err);
+      console.log(`request failed ${req.method} ${url.pathname}: ${err?.name} ${err?.code ?? ""}`); // not the message: it can quote input values
       return json({ error: err.message, stack: err.stack }, 500);
     }
   },

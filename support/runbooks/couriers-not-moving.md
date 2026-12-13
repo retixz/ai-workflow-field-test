@@ -10,7 +10,7 @@ The markers stay in place for more than 30 s, or the map is empty. The usual con
 2. `npx wrangler tail --env <env>` should show a `[dispatch] tick couriers=10 …` line every 30 s.
    - No tick lines: the Durable Object's alarm isn't running. Any request to the city object, such as opening the map, re-arms it.
    - `couriers=0`: the courier list was empty when the simulation started.
-   - `request failed` lines: read the error. If it's a database error, see step 3.
+   - `request failed <method> <path>: <name> <code>` lines. A five-character code is a Postgres SQLSTATE: class `08` (connection) or `28` (authentication) means the database can't be reached, so go to step 3. The line has no error message, by design (#16). To see the message, reproduce the failure locally.
 3. Database: run [`queries/health.sql`](../queries/health.sql) against the environment's database. It should list active couriers and the counts of orders by status.
 4. The WebSocket: in the browser's network tab, `/ws` should answer `101`. A `429` means the visitor went over `READ_LIMIT` ([0004](../../docs/decisions/0004-rate-limit-with-workers-binding.md)); it clears within a minute.
 
