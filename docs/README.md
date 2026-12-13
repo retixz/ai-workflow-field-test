@@ -10,6 +10,9 @@ Living knowledge: only what is true now. Update the file of the area you touched
 | Setup, API, deploying | `README.md` | Current |
 | How the system behaves | `docs/system/` | Current truth, edited in place |
 | How frameworks, platforms and vendors behave | `docs/platform/` | Current truth, with the version it was verified on |
+| Decisions and why | `docs/decisions/` | Permanent; superseded, never deleted |
+| What an environment needs for a release | `releases/` | Until the release reaches every environment |
+| Runbooks and diagnostic queries | `support/` | Current truth, edited in place |
 | A piece of work and its history | GitHub issues | Until closed, then the record |
 | Side findings | the `backlog` issue | Until picked |
 | Incidents | `incident` issues | The record |
@@ -25,5 +28,9 @@ Living knowledge: only what is true now. Update the file of the area you touched
 
 - [`versions.md`](platform/versions.md): versions in use, how to read them, docs links, upgrade checklist.
 - [`workers.md`](platform/workers.md): how Workers, Durable Objects, Queues, the rate-limiting binding and Postgres over TCP behave here.
+
+## Decisions (`docs/decisions/`)
+
+The index with one line per ADR: [`decisions/README.md`](decisions/README.md).
 
 The reasons behind every rule: [the AI workflow guide](https://github.com/retixz/ai-workflow-boilerplate/tree/main/guide).

@@ -9,7 +9,9 @@ Fixes #
 ## Kept up to date
 
 - [ ] `README.md` or `AGENTS.md` describe the setup, commands and rules after this change (or: no change)
-- [ ] Manual steps another environment needs (secrets to set, queues to create, seeding), listed here (or: none)
+- [ ] `docs/` describes the behaviour after this change (or: no flow change)
+- [ ] A choice between real alternatives has an ADR in `docs/decisions/` (or: none)
+- [ ] Manual steps another environment needs (secrets to set, queues to create, seeding) are in `releases/<version>.md` (or: none)
 - [ ] The issue's Changes and Test sections match this PR
 
 ## Agent settings
