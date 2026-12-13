@@ -1,5 +1,13 @@
 {
   "permissions": {
+    "allow": [
+      "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(git show *)", "Bash(git branch *)",
+      "Bash(git fetch *)", "Bash(git pull *)", "Bash(git switch *)", "Bash(git add *)", "Bash(git commit *)", "Bash(git push *)",
+      "Bash(gh issue list *)", "Bash(gh issue view *)", "Bash(gh issue create *)", "Bash(gh issue edit *)", "Bash(gh issue comment *)",
+      "Bash(gh pr list *)", "Bash(gh pr view *)", "Bash(gh pr diff *)", "Bash(gh pr checks *)", "Bash(gh pr create *)",
+      "Bash(gh run list *)", "Bash(gh run view *)",
+      "Bash(npm test *)", "Bash(npx tsc *)", "Bash(npm run db *)", "Bash(npm run dev *)"
+    ],
     "deny": [
       "Read(./.env)",
       "Read(./.env.local)",
@@ -10,7 +18,22 @@
       "Read(./.env.production)",
       "Read(./.dev.vars)",
       "Read(./.dev.vars.dev)",
-      "Read(./.dev.vars.prod)"
+      "Read(./.dev.vars.prod)",
+      "Edit(./.git/**)",
+      "Bash(git push --force *)", "Bash(git push -f *)", "Bash(git push --force-with-lease *)",
+      "Bash(gh secret *)", "Bash(gh variable *)", "Bash(gh auth *)",
+      "Bash(gh repo edit *)", "Bash(gh repo delete *)", "Bash(gh pr merge *)"
+    ],
+    "ask": [
+      "Bash(gh api *)", "Bash(gh workflow run *)", "Bash(gh run rerun *)",
+      "Bash(npm run deploy:*)", "Bash(npx wrangler deploy *)", "Bash(wrangler deploy *)",
+      "Bash(npx wrangler secret *)", "Bash(wrangler secret *)",
+      "Bash(npx wrangler queues *)", "Bash(wrangler queues *)",
+      "Bash(npx wrangler delete *)", "Bash(wrangler delete *)",
+      "Bash(npx wrangler rollback *)", "Bash(wrangler rollback *)",
+      "Bash(DATABASE_URL=*)",
+      "Edit(./.claude/**)",
+      "Edit(./.gitignore)"
     ]
   },
   "hooks": {
@@ -19,6 +42,13 @@
         "matcher": "Bash",
         "hooks": [
           { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/no-env.js\"" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify.js\"", "timeout": 900 }
         ]
       }
     ]
