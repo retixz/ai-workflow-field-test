@@ -1,0 +1,47 @@
+name = "dispatch"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "public"
+
+[observability]
+enabled = true
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CityDispatch"]
+
+# ---- local (wrangler dev) ----
+[vars]
+CITY_NAME = "bucharest"
+
+[[durable_objects.bindings]]
+name = "CITY_DO"
+class_name = "CityDispatch"
+
+[[queues.producers]]
+binding = "ORDER_EVENTS"
+queue = "order-events-local"
+
+[[queues.consumers]]
+queue = "order-events-local"
+max_batch_size = 10
+max_batch_timeout = 1
+
+# ---- dev ----
+[env.dev]
+name = "dispatch-dev"
+vars = { CITY_NAME = "bucharest" }
+durable_objects.bindings = [{ name = "CITY_DO", class_name = "CityDispatch" }]
+queues.producers = [{ binding = "ORDER_EVENTS", queue = "order-events-dev" }]
+queues.consumers = [{ queue = "order-events-dev", max_batch_size = 10, max_batch_timeout = 1 }]
+
+# ---- prod ----
+[env.prod]
+name = "dispatch"
+vars = { CITY_NAME = "bucharest" }
+durable_objects.bindings = [{ name = "CITY_DO", class_name = "CityDispatch" }]
+queues.producers = [{ binding = "ORDER_EVENTS", queue = "order-events-prod" }]
+queues.consumers = [{ queue = "order-events-prod", max_batch_size = 10, max_batch_timeout = 1 }]

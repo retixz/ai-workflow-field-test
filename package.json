@@ -1,0 +1,38 @@
+{
+  "name": "dispatch",
+  "version": "0.1.0",
+  "description": "Field test of the AI Workflow Guide: a delivery dispatcher with fake data, live prod, and scheduled chaos",
+  "scripts": {
+    "db": "pglite-server --db=.pglite --port=5433 --max-connections=10",
+    "seed": "node --env-file=.env scripts/seed.mjs",
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "build-city": "node scripts/build-city.mjs",
+    "deploy:dev": "wrangler deploy --env dev",
+    "deploy:prod": "wrangler deploy --env prod"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/retixz/ai-workflow-field-test.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/retixz/ai-workflow-field-test/issues"
+  },
+  "homepage": "https://github.com/retixz/ai-workflow-field-test#readme",
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.3",
+    "@faker-js/faker": "^10.6.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  },
+  "private": true
+}

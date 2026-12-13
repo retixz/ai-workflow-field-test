@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+header { padding: 8px 12px; background: #1f2937; color: #fff; display: flex; gap: 10px; align-items: center; }
+.pill { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #6b7280; }
+.pill.ok { background: #059669; }
+main { flex: 1; display: flex; min-height: 0; }
+#map { flex: 1; }
+aside { width: 440px; overflow: auto; padding: 0 12px; border-left: 1px solid #ddd; }
+h2 { font-size: 15px; margin: 14px 0 8px; }
+label { display: block; margin-bottom: 6px; }
+select, input { width: 100%; padding: 4px; }
+fieldset { border: 1px solid #ddd; margin: 0 0 6px; }
+fieldset label { display: flex; gap: 6px; }
+fieldset input { width: auto; }
+button { padding: 6px 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+td, th { text-align: left; padding: 3px 4px; border-bottom: 1px solid #eee; }
+td select { width: auto; font-size: 12px; }
+.courier { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 3px #0008; background: #10b981; }
+.courier.busy { background: #f59e0b; }
+.restaurant { width: 12px; height: 12px; background: #dc2626; border: 2px solid #fff; border-radius: 2px; box-shadow: 0 0 3px #0008; cursor: pointer; }
+.status-placed { color: #b91c1c; }
+.status-delivered { color: #6b7280; }
