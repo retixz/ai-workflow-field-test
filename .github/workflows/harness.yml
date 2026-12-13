@@ -53,3 +53,4 @@ jobs:
           npm ci
           npm test
           npx tsc -p . --noEmit
+          node .devcontainer/check-credentials.js --self-test
