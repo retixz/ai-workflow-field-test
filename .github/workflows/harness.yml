@@ -1,0 +1,55 @@
+# The harness's own tests, plus the project's. A required status check in the ruleset on main.
+name: Harness
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      # pinned to commit SHAs: the harness should not trust a moving tag either
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+
+      - name: No secrets file committed
+        run: |
+          if git ls-files | grep -E '(^|/)(\.env|\.dev\.vars)($|\.)' | grep -vE '\.example$'; then
+            echo "A secrets file is committed: remove it and rotate every value in it." >&2
+            exit 1
+          fi
+
+      - name: Claude Code hooks
+        run: |
+          node .claude/hooks/no-env.js --self-test
+          node .claude/hooks/protect-git.js --self-test
+          node .claude/hooks/verify.js --self-test
+
+      - name: Agent settings still hold the stops
+        run: |
+          node -e '
+            const s = require("./.claude/settings.json");
+            const need = (ok, what) => { if (!ok) { console.error("Missing: " + what); process.exitCode = 1; } };
+            const deny = s.permissions?.deny || [], ask = s.permissions?.ask || [];
+            need(deny.includes("Read(./.env)") && deny.includes("Read(./.dev.vars)"), "deny Read(./.env) and Read(./.dev.vars)");
+            need(deny.includes("Edit(./.git/**)"), "deny Edit(./.git/**)");
+            need(deny.some(r => r.startsWith("Bash(gh pr merge")), "deny gh pr merge");
+            need(ask.some(r => r.startsWith("Bash(npm run deploy:")), "ask before npm run deploy");
+            need(ask.includes("Edit(./.claude/**)"), "ask before editing .claude");
+            need(s.autoMemoryEnabled === false, "autoMemoryEnabled: false");
+            for (const hook of ["no-env.js", "protect-git.js"]) need(JSON.stringify(s.hooks?.PreToolUse || []).includes(hook), "the " + hook + " hook");
+            need(JSON.stringify(s.hooks?.Stop || []).includes("verify.js"), "the verify.js Stop hook");
+          '
+
+      - name: Project tests and typecheck
+        run: |
+          npm ci
+          npm test
+          npx tsc -p . --noEmit
