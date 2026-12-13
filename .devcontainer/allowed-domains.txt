@@ -6,7 +6,6 @@
 api.anthropic.com
 console.anthropic.com
 claude.ai
-statsig.anthropic.com
 sentry.io
 
 # Node packages, for Claude Code updates and the tools in tools/agent

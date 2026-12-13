@@ -8,6 +8,8 @@
 # container restarts. Move to a filtering proxy if that happens often.
 set -euo pipefail
 IFS=$'\n\t'
+# Fail closed: if any step below fails, block all outbound traffic instead of leaving it open
+trap 'rc=$?; if [ $rc -ne 0 ]; then iptables -P OUTPUT DROP; ip6tables -P OUTPUT DROP; echo "Firewall setup failed: outbound traffic blocked" >&2; fi; exit $rc' EXIT
 DOMAINS=/usr/local/share/agent-container/allowed-domains.txt
 
 # Keep Docker's internal DNS, flush everything else
@@ -18,6 +20,9 @@ iptables -t nat -F
 iptables -t nat -X
 iptables -t mangle -F
 iptables -t mangle -X
+# A re-run starts from scratch: a failed earlier run left the policies on DROP
+iptables -P INPUT ACCEPT
+iptables -P OUTPUT ACCEPT
 ipset destroy allowed-hosts 2>/dev/null || true
 if [ -n "$docker_dns" ]; then
   iptables -t nat -N DOCKER_OUTPUT 2>/dev/null || true
@@ -44,7 +49,8 @@ done < <(echo "$meta" | jq -r '(.web + .api + .git)[]' | grep -v ':' | aggregate
 # The allowlist
 while read -r domain; do
   ips=$(dig +noall +answer A "$domain" | awk '$4 == "A" {print $5}')
-  [ -n "$ips" ] || { echo "Cannot resolve $domain (allowed-domains.txt)" >&2; exit 1; }
+  # A host that no longer resolves can't be reached anyway: warn and go on
+  [ -n "$ips" ] || { echo "Skipping $domain (allowed-domains.txt): it does not resolve" >&2; continue; }
   while read -r ip; do
     [[ "$ip" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "Invalid address for $domain: $ip" >&2; exit 1; }
     ipset add -exist allowed-hosts "$ip"
