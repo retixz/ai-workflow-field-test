@@ -17,10 +17,17 @@ Only what the code doesn't already tell you.
 
 ## Where knowledge lives
 
+The repository is the team's only memory. Read the relevant part before working on an area; update it in the same change.
+
 | What | Where |
 |---|---|
 | Setup, API, deploying | `README.md` |
+| How the system behaves now | `docs/system/<area>.md` |
+| How the platforms behave (verified, with the version) | `docs/platform/<topic>.md` |
 | A piece of work: goal, findings, plan, changes, tests, handoffs | its issue in GitHub |
+| Side findings not acted on | the issue labelled `backlog` |
+
+Index: `docs/README.md`. In `docs/`, only current truth: no status, plans, dates of work or test logs (those belong in the issue). Mark what isn't verified.
 
 ## Work tracking: GitHub issues
 
