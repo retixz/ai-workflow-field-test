@@ -44,6 +44,17 @@ courier, picked up and delivered in a few minutes.
 
 Run `npm run seed` again any time to start over (it also resets the simulation if the dev server is running).
 
+### Running the agent in the devcontainer
+
+Coding agents work in `.devcontainer/`: they reach only this repository, their own logins and the hosts in `.devcontainer/allowed-domains.txt` (GitHub, Claude and the npm registry). Neon, Cloudflare and any other host are refused, so an agent can't deploy, reach a database or send out what it reads. The container keeps its own `node_modules` in a volume, because the host's holds Windows binaries.
+
+1. Install Docker Desktop (on Windows, with WSL2) and VS Code's Dev Containers extension. Check that `docker run --rm hello-world` works.
+2. In VS Code's settings, turn off sharing git credentials with containers and copying `~/.gitconfig`, and stop any SSH agent on your machine.
+3. Run **Dev Containers: Reopen in Container**. The container starts only if its firewall proves itself (`example.com` unreachable, GitHub and the Claude API reachable). On each attach, `check-credentials.js` must print "Container check OK".
+4. Inside it, log `gh` in with the agent's fine-grained token (this repository only), and only there: `gh auth login` (paste the token), then `gh auth setup-git`. Then run `claude` and sign in with your Claude subscription. Never set `ANTHROPIC_API_KEY`. Both logins stay in volumes across rebuilds.
+
+A host the build needs is unreachable? Add it to `allowed-domains.txt` in a PR, then **Dev Containers: Rebuild Container**: the firewall reads the list only at build time.
+
 ## Tests
 
 ```sh
