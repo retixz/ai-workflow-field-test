@@ -2,6 +2,7 @@
 # A change to them is reviewed by the developer, never only by an agent. The ruleset on main
 # doesn't require code-owner review (one developer can't approve their own PR): docs/decisions/0005.
 /.claude/                         @retixz
+/.devcontainer/                   @retixz
 /.gitignore                       @retixz
 /.github/CODEOWNERS               @retixz
 # every workflow, not only harness.yml: any workflow can read the repository's secrets

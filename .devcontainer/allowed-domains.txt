@@ -1,0 +1,20 @@
+# Hosts the agent's container may reach, one per line, besides GitHub (its ranges come from api.github.com/meta).
+# A harness file: code owners review every change, and it takes effect when the container is rebuilt.
+# Every host here is a way out for whatever the agent reads: add the project's own package registries, nothing broad.
+
+# Claude Code: the API, the login, and its error and usage reporting
+api.anthropic.com
+console.anthropic.com
+claude.ai
+statsig.anthropic.com
+sentry.io
+
+# Node packages, for Claude Code updates and the tools in tools/agent
+registry.npmjs.org
+
+# VS Code's server and extensions
+marketplace.visualstudio.com
+vscode.blob.core.windows.net
+update.code.visualstudio.com
+
+# Dispatch needs no other host: npm ci uses registry.npmjs.org; Neon, Cloudflare and unpkg stay unreachable.
