@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dispatch</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header><strong>Dispatch</strong> <span id="city"></span> <span id="conn" class="pill">connecting…</span></header>
+  <div class="demo-banner" role="note">
+    Demo with <strong>fake data only</strong>. Every name, phone number and address here is made up.
+    Please don't type real personal information into this site.
+  </div>
+  <main>
+    <div id="map"></div>
+    <aside>
+      <section>
+        <h2>New order</h2>
+        <form id="order-form">
+          <label>Customer <select name="customer" id="customer"></select></label>
+          <label>Restaurant <select name="restaurant" id="restaurant"></select></label>
+          <fieldset id="menu"></fieldset>
+          <label>Notes <input name="notes" placeholder="Interfon 12, etaj 3" /></label>
+          <button>Place order</button>
+          <span id="order-msg"></span>
+        </form>
+      </section>
+      <section>
+        <h2>Orders</h2>
+        <table>
+          <thead><tr><th>#</th><th>Status</th><th>From</th><th>To</th><th>Courier</th></tr></thead>
+          <tbody id="orders"></tbody>
+        </table>
+      </section>
+    </aside>
+  </main>
+  <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
