@@ -1,7 +1,7 @@
 import { LngLat, meters, pathLength, placePoint, restaurantPlaces, route, slice } from "./city";
 
 export const TICK_SECONDS = 30;
-export const SPEED_MPS = 5; // e-bike in city traffic
+export const SPEED_MPS = 15; // ~3x a real e-bike so a demo delivery takes minutes, not a quarter hour
 
 export type Job = { orderId: number; restaurant: number; customer: number; stage: "pickup" | "dropoff" };
 export type Leg = { to: number; path: LngLat[]; length: number; progress: number };

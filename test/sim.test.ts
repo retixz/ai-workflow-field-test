@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CITY, meters, pathLength, restaurantPlaces, route, slice } from "../src/city";
-import { assignPending, newState, tick } from "../src/sim";
+import { SPEED_MPS, TICK_SECONDS, assignPending, newState, tick } from "../src/sim";
 
 const firstAddress = CITY.places.findIndex((p) => p.kind === "address");
 
@@ -46,6 +46,6 @@ describe("simulation", () => {
 
   it("moves each courier at most speed * tick per tick", () => {
     const state = newState(couriers);
-    for (let i = 0; i < 20; i++) for (const m of tick(state).moves) expect(pathLength(m.path)).toBeLessThanOrEqual(150.5);
+    for (let i = 0; i < 20; i++) for (const m of tick(state).moves) expect(pathLength(m.path)).toBeLessThanOrEqual(SPEED_MPS * TICK_SECONDS + 0.5);
   });
 });
