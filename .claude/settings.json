@@ -32,7 +32,7 @@
       "Bash(npx wrangler delete *)", "Bash(wrangler delete *)",
       "Bash(npx wrangler rollback *)", "Bash(wrangler rollback *)",
       "Bash(DATABASE_URL=*)",
-      "Bash(git push * --delete *)", "Bash(git push --delete *)", "Bash(git push * -d *)", "Bash(git push -d *)", "Bash(git push * :*)",
+      "Bash(git push * --delete *)", "Bash(git push --delete *)", "Bash(git push * -d *)", "Bash(git push -d *)",
       "Edit(./.claude/**)",
       "Edit(./.gitignore)"
     ]
