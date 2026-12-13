@@ -46,6 +46,8 @@ Run `npm run seed` again any time to start over (it also resets the simulation i
 
 ### Running the agent in the devcontainer
 
+How a piece of work runs, from issue to deploy, with worked examples: [`docs/guides/working-with-agents.md`](docs/guides/working-with-agents.md).
+
 Coding agents work in `.devcontainer/`: they reach only this repository, their own logins and the hosts in `.devcontainer/allowed-domains.txt` (GitHub, Claude and the npm registry). Neon, Cloudflare and any other host are refused, so an agent can't deploy, reach a database or send out what it reads. The container keeps its own `node_modules` in a volume, because the host's holds Windows binaries.
 
 1. Install Docker Desktop (on Windows, with WSL2) and VS Code's Dev Containers extension. Check that `docker run --rm hello-world` works.

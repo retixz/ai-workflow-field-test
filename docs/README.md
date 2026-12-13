@@ -7,6 +7,7 @@ Living knowledge: only what is true now. Update the file of the area you touched
 | Kind | Where | Lives |
 |---|---|---|
 | Rules for agents | `AGENTS.md` | Current; changed by PR |
+| How people work with agents here | `docs/guides/` | Current |
 | Setup, API, deploying | `README.md` | Current |
 | How the system behaves | `docs/system/` | Current truth, edited in place |
 | How frameworks, platforms and vendors behave | `docs/platform/` | Current truth, with the version it was verified on |
@@ -28,6 +29,10 @@ Living knowledge: only what is true now. Update the file of the area you touched
 
 - [`versions.md`](platform/versions.md): versions in use, how to read them, docs links, upgrade checklist.
 - [`workers.md`](platform/workers.md): how Workers, Durable Objects, Queues, the rate-limiting binding and Postgres over TCP behave here.
+
+## Guides (`docs/guides/`)
+
+- [`working-with-agents.md`](guides/working-with-agents.md): for people. Set up once, a piece of work from issue to deploy, what stops the agent where, and two worked examples.
 
 ## Decisions (`docs/decisions/`)
 
