@@ -96,4 +96,4 @@ console.log("sample customer:", (await db.query("SELECT * FROM customers LIMIT 1
 await db.end();
 
 // the running worker keeps courier state in its Durable Object; tell it to start over
-await fetch("http://localhost:8787/api/admin/reset", { method: "POST" }).catch(() => {});
+await fetch("http://localhost:8787/api/admin/reset", { method: "POST", headers: { authorization: `Bearer ${process.env.ADMIN_TOKEN}` } }).catch(() => {});
