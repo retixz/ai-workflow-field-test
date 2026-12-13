@@ -1,6 +1,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; font: 14px system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; }
 header { padding: 8px 12px; background: #1f2937; color: #fff; display: flex; gap: 10px; align-items: center; }
+.demo-banner { padding: 6px 12px; background: #fef3c7; color: #78350f; border-bottom: 1px solid #f59e0b; font-size: 13px; }
 .pill { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #6b7280; }
 .pill.ok { background: #059669; }
 main { flex: 1; display: flex; min-height: 0; }

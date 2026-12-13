@@ -97,6 +97,13 @@ export default {
     const url = new URL(req.url);
     const body = req.method === "POST" ? await req.clone().text() : "";
     console.log(`${req.method} ${url.pathname}${url.search} ${body}`);
+    // public demo: per-IP limits so one visitor can't burn the free-tier request budget
+    const limiter = req.method === "GET" ? env.READ_LIMIT : env.WRITE_LIMIT;
+    if (!(await limiter.limit({ key: req.headers.get("cf-connecting-ip") ?? "unknown" })).success)
+      return new Response(JSON.stringify({ error: "Too many requests, try again in a minute" }), {
+        status: 429,
+        headers: { "content-type": "application/json", "retry-after": "60" },
+      });
     try {
       return await handle(req, env, url);
     } catch (err: any) {

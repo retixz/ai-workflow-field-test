@@ -30,6 +30,17 @@ queue = "order-events-local"
 max_batch_size = 10
 max_batch_timeout = 1
 
+# per-IP limits; namespace_id just has to be unique per limiter in the account
+[[ratelimits]]
+name = "READ_LIMIT"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "WRITE_LIMIT"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }
+
 # ---- dev ----
 [env.dev]
 name = "dispatch-dev"
@@ -37,6 +48,10 @@ vars = { CITY_NAME = "bucharest" }
 durable_objects.bindings = [{ name = "CITY_DO", class_name = "CityDispatch" }]
 queues.producers = [{ binding = "ORDER_EVENTS", queue = "order-events-dev" }]
 queues.consumers = [{ queue = "order-events-dev", max_batch_size = 10, max_batch_timeout = 1 }]
+ratelimits = [
+  { name = "READ_LIMIT", namespace_id = "1101", simple = { limit = 60, period = 60 } },
+  { name = "WRITE_LIMIT", namespace_id = "1102", simple = { limit = 10, period = 60 } },
+]
 
 # ---- prod ----
 [env.prod]
@@ -45,3 +60,7 @@ vars = { CITY_NAME = "bucharest" }
 durable_objects.bindings = [{ name = "CITY_DO", class_name = "CityDispatch" }]
 queues.producers = [{ binding = "ORDER_EVENTS", queue = "order-events-prod" }]
 queues.consumers = [{ queue = "order-events-prod", max_batch_size = 10, max_batch_timeout = 1 }]
+ratelimits = [
+  { name = "READ_LIMIT", namespace_id = "2101", simple = { limit = 60, period = 60 } },
+  { name = "WRITE_LIMIT", namespace_id = "2102", simple = { limit = 10, period = 60 } },
+]

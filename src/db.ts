@@ -5,6 +5,8 @@ export type Env = {
   CITY_NAME: string;
   CITY_DO: DurableObjectNamespace<import("./dispatch").CityDispatch>;
   ORDER_EVENTS: Queue<OrderEvent>;
+  READ_LIMIT: RateLimit;
+  WRITE_LIMIT: RateLimit;
   ASSETS: Fetcher;
 };
 
