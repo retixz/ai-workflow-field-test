@@ -1,7 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { Client } from "pg";
 import { Env, withDb } from "./db";
-import { PendingOrder, SimEvent, State, TICK_SECONDS, assign, assignPending, newState, position, tick } from "./sim";
+import { PendingOrder, SimEvent, SPEED_MPS, State, TICK_SECONDS, assign, assignPending, newState, position, tick } from "./sim";
 
 const STATUS: Record<SimEvent["type"], [string, string]> = {
   "order.assigned": ["assigned", "assigned_at"],
@@ -67,7 +67,7 @@ export class CityDispatch extends DurableObject<Env> {
     await this.ctx.storage.setAlarm(started + TICK_SECONDS * 1000);
     await withDb(this.env, async (db) => {
       const state = await this.load(db);
-      const { moves, events } = tick(state);
+      const { moves, events } = tick(state, Number(this.env.COURIER_SPEED_MPS) || SPEED_MPS);
       await this.ctx.storage.put("state", state);
       this.broadcast({ type: "tick", interval: TICK_SECONDS * 1000, couriers: moves });
       await this.record(db, events);

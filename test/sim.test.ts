@@ -44,8 +44,10 @@ describe("simulation", () => {
     expect(state.couriers.every((c) => !c.job)).toBe(true);
   });
 
-  it("moves each courier at most speed * tick per tick", () => {
+  it.each([SPEED_MPS, 15])("moves each courier at most %d m/s * tick per tick", (speed) => {
     const state = newState(couriers);
-    for (let i = 0; i < 20; i++) for (const m of tick(state).moves) expect(pathLength(m.path)).toBeLessThanOrEqual(SPEED_MPS * TICK_SECONDS + 0.5);
+    const moved = Array.from({ length: 20 }, () => tick(state, speed).moves.map((m) => pathLength(m.path))).flat();
+    expect(Math.max(...moved)).toBeLessThanOrEqual(speed * TICK_SECONDS + 0.5);
+    expect(Math.max(...moved)).toBeGreaterThan(speed * TICK_SECONDS - 0.5);
   });
 });

@@ -73,6 +73,10 @@ npm run deploy:dev
 
 Same for prod with `order-events-prod`, `--env prod` and `npm run deploy:prod`.
 
+Couriers ride at `COURIER_SPEED_MPS` (in `wrangler.toml`): 15 m/s locally and on dev so a demo delivery takes a few
+minutes, 5 m/s (a real e-bike) on prod. Every API and WebSocket request is rate limited per IP (60 reads and 10 writes
+a minute).
+
 ## Changing the city
 
 Edit `BBOX` in `scripts/build-city.mjs`, run `npm run build-city`, then re-seed.

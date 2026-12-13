@@ -1,7 +1,7 @@
 import { LngLat, meters, pathLength, placePoint, restaurantPlaces, route, slice } from "./city";
 
 export const TICK_SECONDS = 30;
-export const SPEED_MPS = 15; // ~3x a real e-bike so a demo delivery takes minutes, not a quarter hour
+export const SPEED_MPS = 5; // e-bike in city traffic; dev overrides with COURIER_SPEED_MPS for faster demos
 
 export type Job = { orderId: number; restaurant: number; customer: number; stage: "pickup" | "dropoff" };
 export type Leg = { to: number; path: LngLat[]; length: number; progress: number };
@@ -68,7 +68,7 @@ function plan(c: Courier, rand: () => number) {
 }
 
 // Advance every courier by one tick. Returns the path each one drives (for the map) and order events.
-export function tick(state: State, rand = Math.random) {
+export function tick(state: State, speed = SPEED_MPS, rand = Math.random) {
   const events: SimEvent[] = [...assignPending(state)];
   const moves: { id: number; name: string; busy: boolean; path: LngLat[] }[] = [];
   for (const c of state.couriers) {
@@ -77,7 +77,7 @@ export function tick(state: State, rand = Math.random) {
       plan(c, rand);
     }
     const leg = c.leg!;
-    const next = Math.min(leg.length, leg.progress + SPEED_MPS * TICK_SECONDS);
+    const next = Math.min(leg.length, leg.progress + speed * TICK_SECONDS);
     moves.push({ id: c.id, name: c.name, busy: !!c.job, path: slice(leg.path, leg.progress, next) });
     leg.progress = next;
     if (next >= leg.length) {
