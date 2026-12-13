@@ -29,7 +29,7 @@ DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5433/postgres?sslmode=disa
 ADMIN_TOKEN=<any long random string>
 ```
 
-Claude Code can't read these files: `.claude/settings.json` denies them to its file tools, and the `.claude/hooks/no-env.js` hook refuses shell commands that name them or search recursively through ignored files. That's a guard against accidents, not a security boundary. Keep the values in these files limited to local and dev.
+Rules for coding agents are in [`AGENTS.md`](AGENTS.md) (Claude Code reads it through `CLAUDE.md`). Claude Code can't read these files: `.claude/settings.json` denies them to its file tools, and the `.claude/hooks/no-env.js` hook refuses shell commands that name them or search recursively through ignored files. That's a guard against accidents, not a security boundary. Keep the values in these files limited to local and dev.
 
 Then in three terminals:
 
