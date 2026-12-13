@@ -28,9 +28,11 @@ All work is tracked in this repository's issues, with `gh`.
 
 - **Your developer's work**: `gh issue list --assignee @me`. Read the issue and its comments (`gh issue view <n> --comments`) before starting; the newest `Handoff` comment says where it stands.
 - **Other people's issues**: read only, unless your developer gives their OK for that issue.
-- **New work**: first check that no issue covers it (`gh issue list --search "<words>" --state all`), then create one with Goal, Findings, Plan, Test and Done when, assigned to your developer (`--assignee @me`). Tell the developer the link.
+- **New work**: first check that no issue covers it (`gh issue list --search "<words>" --state all`), then write the body from the template (`.github/ISSUE_TEMPLATE/task.md`, `bug.md` or `incident.md`, without its front matter) and create it assigned to your developer: `gh issue create --title "<what>" --body-file <file> --label task --assignee @me`. Tell the developer the link.
+- **Status**: open and unassigned = proposed; assigned = in progress; label `blocked` = waiting on someone (say who in a comment); closed = done, by a merged PR with `Fixes #<n>` or by the developer.
 - **Keep the issue current**: the body holds the truth now, edited in place; progress and handoffs go in comments.
-- **Branches**: `feature/<n>-<short>`, `bugfix/<n>-<short>`, `hotfix/<n>-<short>`; one PR per branch with `Fixes #<n>`; deleted once merged.
+- **Branches**: `feature/<n>-<short>`, `bugfix/<n>-<short>`, `hotfix/<n>-<short>`; one PR per branch with `Fixes #<n>`, its body from `.github/PULL_REQUEST_TEMPLATE.md`. Delete a branch only after `gh pr view <n> --json mergedAt` shows the merge: deleting the head branch closes an open PR.
+- **Backlog**: findings not acted on go as a checklist line (file:line, evidence) in the open issue labelled `backlog`. When one is picked, it becomes its own issue and its line is removed.
 - **No time estimates** in issues.
 - Issues are public: no secrets, no personal data, no paths from your own machine.
 
