@@ -2,6 +2,7 @@ import { Client } from "pg";
 
 export type Env = {
   DATABASE_URL: string;
+  ADMIN_TOKEN?: string;
   CITY_NAME: string;
   COURIER_SPEED_MPS?: string;
   CITY_DO: DurableObjectNamespace<import("./dispatch").CityDispatch>;

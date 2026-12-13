@@ -1,3 +1,4 @@
+import { isAuthorized } from "./auth";
 import { CITY } from "./city";
 import { Env, OrderEvent, withDb } from "./db";
 
@@ -85,6 +86,7 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
   }
 
   if (pathname === "/api/admin/reset" && req.method === "POST") {
+    if (!(await isAuthorized(req, env.ADMIN_TOKEN))) return json({ error: "unauthorized" }, 401);
     await cityDO(env).reset();
     return json({ ok: true });
   }

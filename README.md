@@ -26,6 +26,7 @@ Create `.env` and `.dev.vars` (both gitignored) with:
 
 ```
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5433/postgres?sslmode=disable
+ADMIN_TOKEN=<any long random string>
 ```
 
 Then in three terminals:
@@ -56,7 +57,7 @@ npm test
 | POST | `/api/orders` | `{ customer_id, restaurant_id, items, total_cents, notes }` |
 | POST | `/api/orders/:id/assign` | `{ courier_id }` manual assignment |
 | GET | `/api/couriers/:id/history` | last hour of GPS points |
-| POST | `/api/admin/reset` | restart the courier simulation |
+| POST | `/api/admin/reset` | restart the courier simulation (needs `Authorization: Bearer <ADMIN_TOKEN>`) |
 | GET | `/ws` | WebSocket: `hello`, `tick` (courier paths for the next 30 s), `orders` |
 
 ## Deploying
@@ -67,6 +68,7 @@ There are two environments in `wrangler.toml`: `dev` (worker `dispatch-dev`) and
 ```sh
 npx wrangler queues create order-events-dev
 npx wrangler secret put DATABASE_URL --env dev
+npx wrangler secret put ADMIN_TOKEN --env dev
 DATABASE_URL=<neon url> node scripts/seed.mjs
 npm run deploy:dev
 ```
