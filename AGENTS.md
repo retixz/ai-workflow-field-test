@@ -24,10 +24,13 @@ The repository is the team's only memory. Read the relevant part before working 
 | Setup, API, deploying | `README.md` |
 | How the system behaves now | `docs/system/<area>.md` |
 | How the platforms behave (verified, with the version) | `docs/platform/<topic>.md` |
+| Why a choice was made, and the alternatives rejected | `docs/decisions/NNNN-<decision>.md` |
+| What an environment needs to receive a release | `releases/<version>.md` |
+| Diagnosing and fixing in operation | `support/runbooks/`, `support/queries/` |
 | A piece of work: goal, findings, plan, changes, tests, handoffs | its issue in GitHub |
 | Side findings not acted on | the issue labelled `backlog` |
 
-Index: `docs/README.md`. In `docs/`, only current truth: no status, plans, dates of work or test logs (those belong in the issue). Mark what isn't verified.
+Index: `docs/README.md`. In `docs/`, only current truth: no status, plans, dates of work or test logs (those belong in the issue). Mark what isn't verified. Before a handoff, a break or the end of a task, run `/checkpoint`: it writes the state into the issue and these places.
 
 ## Work tracking: GitHub issues
 
